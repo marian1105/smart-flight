@@ -1,0 +1,23 @@
+[project]
+name = "smart-flight"
+version = "0.1.0"
+description = "MCP servers for finding the cheapest flights (Travelpayouts + Google Flights)"
+readme = "README.md"
+authors = [
+    { name = "Marian Milea", email = "marianbogdan.milea@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "flights[mcp]>=0.11.1",
+    "httpx>=0.29.0",
+    "mcp[cli]>=2.3.0",
+    "python-dotenv>=1.2.4",
+]
+
+[project.scripts]
+flight-deals-mcp = "smart_flight.deals_server:main"
+flight-live-mcp = "smart_flight.live_server:main"
+
+[build-system]
+requires = ["uv_build>=0.13.12,<0.14.0"]
+build-backend = "uv_build"
